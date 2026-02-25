@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal Sholat - Masjid App</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1e3a5f">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .hero-prayer {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: var(--border-radius-lg);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .hero-prayer h1 { color: white; margin-bottom: 0.5rem; }
+        .hero-prayer p { opacity: 0.9; }
+        .current-time { font-size: 3rem; font-weight: 800; margin: 1rem 0; }
+        .next-prayer { background: var(--accent); padding: 1rem; border-radius: var(--border-radius); margin-top: 1rem; }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" onclick="toggleDarkMode()">🌙</button>
+    
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="logo">🕌</div>
+                <div class="brand-text">
+                    <span>Masjid App</span>
+                    <h1>Management</h1>
+                </div>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-label">Menu Utama</div>
+                <a href="index.html" class="nav-link">
+                    <span class="icon">📊</span> Dashboard
+                </a>
+                <a href="transaksi.html" class="nav-link">
+                    <span class="icon">💰</span> Transaksi
+                </a>
+                <a href="laporan.html" class="nav-link">
+                    <span class="icon">📋</span> Laporan
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-label">Fitur</div>
+                <a href="penceramah.html" class="nav-link">
+                    <span class="icon">🗣️</span> Penceramah
+                </a>
+                <a href="jadwal.html" class="nav-link">
+                    <span class="icon">📅</span> Jadwal
+                </a>
+                <a href="sholat.html" class="nav-link active">
+                    <span class="icon">🕐</span> Jadwal Sholat
+                </a>
+                <a href="zakat.html" class="nav-link">
+                    <span class="icon">🧮</span> Kalkulator Zakat
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-label">Lainnya</div>
+                <a href="analytics.html" class="nav-link">
+                    <span class="icon">📈</span> Analytics
+                </a>
+                <a href="settings.html" class="nav-link">
+                    <span class="icon">⚙️</span> Pengaturan
+                </a>
+            </div>
+        </aside>
+        
+        <main class="main-content">
+            <div class="hero-prayer">
+                <h1>🕐 Jadwal Sholat</h1>
+                <p id="cityName">Jakarta, Indonesia</p>
+                <div class="current-time" id="currentTime">--:--</div>
+                <div class="next-prayer" id="nextPrayer">Subuh 04:30</div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3>📅 Waktu Sholat Hari Ini</h3>
+                    <select id="city" onchange="changeCity()" class="form-control" style="width:auto;">
+                        <option value="jakarta">Jakarta</option>
+                        <option value="bandung">Bandung</option>
+                        <option value="surabaya">Surabaya</option>
+                        <option value="medan">Medan</option>
+                        <option value="makassar">Makassar</option>
+                        <option value="yogyakarta">Yogyakarta</option>
+                    </select>
+                </div>
+                <div class="card-body">
+                    <div class="prayer-grid" id="prayerGrid">
+                        <!-- Prayer times will be loaded here -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3>🧭 Arah Kiblat</h3>
+                </div>
+                <div class="card-body" style="text-align:center;">
+                    <div style="font-size:6rem;margin:1rem 0;">⬆️</div>
+                    <p>Arah Kiblat: <strong>295°</strong> ( Barat Laut )</p>
+                    <p style="color:var(--text-secondary);margin-top:0.5rem;">Untuk Jakarta: Putar wajah ke arah Barat Laut</p>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="js/app.js"></script>
+    <script>
+        // City configuration for Aladhan API
+        const cityConfig = {
+            jakarta: { city: 'Jakarta', country: 'Indonesia', method: 4 },
+            bandung: { city: 'Bandung', country: 'Indonesia', method: 4 },
+            surabaya: { city: 'Surabaya', country: 'Indonesia', method: 4 },
+            medan: { city: 'Medan', country: 'Indonesia', method: 4 },
+            makassar: { city: 'Makassar', country: 'Indonesia', method: 4 },
+            yogyakarta: { city: 'Yogyakarta', country: 'Indonesia', method: 4 }
+        };
+        
+        const prayerNames = {
+            Fajr: 'Subuh',
+            Sunrise: 'Terbit',
+            Dhuhr: 'Zuhur',
+            Asr: 'Ashar',
+            Maghrib: 'Maghrib',
+            Isha: 'Isya'
+        };
+        
+        let currentPrayerTimes = {};
+        
+        async function fetchPrayerTimes(city) {
+            const config = cityConfig[city];
+            const today = new Date();
+            const dateStr = today.toISOString().split('T')[0];
+            
+            try {
+                const response = await fetch(
+                    `https://api.aladhan.com/v1/timingsByCity/${dateStr}?city=${encodeURIComponent(config.city)}&country=${encodeURIComponent(config.country)}&method=${config.method}`
+                );
+                const data = await response.json();
+                
+                if (data.code === 200) {
+                    return data.data.timings;
+                } else {
+                    console.error('API Error:', data);
+                    return null;
+                }
+            } catch (error) {
+                console.error('Fetch error:', error);
+                return null;
+            }
+        }
+        
+        async function loadPrayerTimes() {
+            const city = document.getElementById('city').value;
+            const times = await fetchPrayerTimes(city);
+            
+            if (!times) {
+                // Fallback to hardcoded if API fails
+                console.log('Using fallback prayer times');
+                loadFallbackTimes();
+                return;
+            }
+            
+            currentPrayerTimes = times;
+            const grid = document.getElementById('prayerGrid');
+            
+            grid.innerHTML = '';
+            
+            const prayersToShow = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
+            
+            prayersToShow.forEach(key => {
+                const card = document.createElement('div');
+                card.className = 'prayer-card';
+                card.id = 'prayer-' + key;
+                card.innerHTML = `
+                    <div class="prayer-name">${prayerNames[key]}</div>
+                    <div class="prayer-time">${times[key]}</div>
+                `;
+                grid.appendChild(card);
+            });
+            
+            highlightCurrentPrayer(times);
+        }
+        
+        function loadFallbackTimes() {
+            const prayerTimes = {
+                jakarta: { Fajr: '04:30', Sunrise: '05:52', Dhuhr: '11:55', Asr: '15:18', Maghrib: '17:55', Isha: '19:10' },
+                bandung: { Fajr: '04:28', Sunrise: '05:50', Dhuhr: '11:53', Asr: '15:16', Maghrib: '17:52', Isha: '19:08' },
+                surabaya: { Fajr: '04:20', Sunrise: '05:42', Dhuhr: '11:50', Asr: '15:13', Maghrib: '17:52', Isha: '19:05' },
+                medan: { Fajr: '04:45', Sunrise: '06:05', Dhuhr: '12:10', Asr: '15:30', Maghrib: '18:10', Isha: '19:25' },
+                makassar: { Fajr: '04:25', Sunrise: '05:45', Dhuhr: '11:55', Asr: '15:18', Maghrib: '17:58', Isha: '19:15' },
+                yogyakarta: { Fajr: '04:25', Sunrise: '05:47', Dhuhr: '11:50', Asr: '15:13', Maghrib: '17:50', Isha: '19:05' }
+            };
+            
+            const city = document.getElementById('city').value;
+            currentPrayerTimes = prayerTimes[city];
+            
+            const grid = document.getElementById('prayerGrid');
+            grid.innerHTML = '';
+            
+            Object.keys(prayerTimes[city]).forEach(key => {
+                const card = document.createElement('div');
+                card.className = 'prayer-card';
+                card.id = 'prayer-' + key;
+                card.innerHTML = `
+                    <div class="prayer-name">${prayerNames[key]}</div>
+                    <div class="prayer-time">${prayerTimes[city][key]}</div>
+                `;
+                grid.appendChild(card);
+            });
+            
+            highlightCurrentPrayer(prayerTimes[city]);
+        }
+        
+        function highlightCurrentPrayer(times) {
+            const now = new Date();
+            const hours = now.getHours();
+            const minutes = now.getMinutes();
+            const currentMinutes = hours * 60 + minutes;
+            
+            const prayerList = [
+                { key: 'Fajr', time: times.Fajr },
+                { key: 'Dhuhr', time: times.Dhuhr },
+                { key: 'Asr', time: times.Asr },
+                { key: 'Maghrib', time: times.Maghrib },
+                { key: 'Isha', time: times.Isha }
+            ];
+            
+            let current = null;
+            let next = null;
+            
+            // Remove previous highlights
+            document.querySelectorAll('.prayer-card').forEach(card => {
+                card.classList.remove('current');
+            });
+            
+            for (let i = 0; i < prayerList.length; i++) {
+                const [h, m] = prayerList[i].time.split(':').map(Number);
+                const prayerMinutes = h * 60 + m;
+                
+                if (currentMinutes < prayerMinutes) {
+                    current = prayerList[i];
+                    next = prayerList[i + 1] || null;
+                    break;
+                }
+            }
+            
+            // If we're past Isha, show Fajr of next day
+            if (!current && prayerList.length > 0) {
+                // After Isha, next prayer is Fajr tomorrow
+                next = null;
+            }
+            
+            if (current) {
+                const currentCard = document.getElementById('prayer-' + current.key);
+                if (currentCard) {
+                    currentCard.classList.add('current');
+                }
+                
+                // Calculate countdown to next prayer
+                const [nextH, nextM] = current.time.split(':').map(Number);
+                const nextPrayerMinutes = nextH * 60 + nextM;
+                const countdownMinutes = nextPrayerMinutes - currentMinutes;
+                
+                const hoursLeft = Math.floor(countdownMinutes / 60);
+                const minsLeft = countdownMinutes % 60;
+                
+                let countdownText = '';
+                if (hoursLeft > 0) {
+                    countdownText = `${hoursLeft}j ${minsLeft}m`;
+                } else {
+                    countdownText = `${minsLeft}m`;
+                }
+                
+                document.getElementById('nextPrayer').innerHTML = 
+                    `<div>⏰ ${prayerNames[current.key]} ${current.time}</div>` +
+                    `<div style="font-size: 0.9rem; margin-top: 0.5rem;">Countdown: ${countdownText}</div>`;
+            } else {
+                // After Isha, show tomorrow's Fajr
+                document.getElementById('nextPrayer').innerHTML = 
+                    `<div>✨ Waktu Sholat Sudah Lewat Hari Ini</div>` +
+                    `<div style="font-size: 0.9rem; margin-top: 0.5rem;">Besok Subuh kembali</div>`;
+            }
+            
+            document.getElementById('currentTime').textContent = 
+                now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        }
+        
+        function changeCity() {
+            const city = document.getElementById('city').value;
+            const cityNames = { jakarta: 'Jakarta', bandung: 'Bandung', surabaya: 'Surabaya', medan: 'Medan', makassar: 'Makassar', yogyakarta: 'Yogyakarta' };
+            document.getElementById('cityName').textContent = cityNames[city] + ', Indonesia';
+            loadPrayerTimes();
+        }
+        
+        // Initial load
+        loadPrayerTimes();
+        
+        // Update every 30 seconds for countdown
+        setInterval(() => {
+            if (currentPrayerTimes && Object.keys(currentPrayerTimes).length > 0) {
+                highlightCurrentPrayer(currentPrayerTimes);
+            }
+        }, 30000);
+        
+        // Refresh prayer times every hour
+        setInterval(() => {
+            loadPrayerTimes();
+        }, 3600000);
+    </script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then((registration) => console.log('SW registered:', registration.scope))
+                    .catch((error) => console.log('SW registration failed:', error));
+            });
+        }
+    </script>
+    <nav class="bottom-nav">
+        <a href="index.html" class="bottom-nav-item"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></a>
+        <a href="transaksi.html" class="bottom-nav-item"><span class="nav-icon">💰</span><span class="nav-label">Transaksi</span></a>
+        <a href="donate.html" class="bottom-nav-item"><span class="nav-icon">💝</span><span class="nav-label">Donasi</span></a>
+        <a href="settings.html" class="bottom-nav-item"><span class="nav-icon">⚙️</span><span class="nav-label">Settings</span></a>
+    </nav>
+</body>
+</html>

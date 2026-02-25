@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masjid App - Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1e3a5f">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <button class="theme-toggle" onclick="toggleDarkMode()">🌙</button>
+    
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="logo">🕌</div>
+                <div class="brand-text">
+                    <span>Masjid App</span>
+                    <h1>Management</h1>
+                </div>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-label">Menu Utama</div>
+                <a href="index.html" class="nav-link active">
+                    <span class="icon">📊</span> Dashboard
+                </a>
+                <a href="transaksi.html" class="nav-link">
+                    <span class="icon">💰</span> Transaksi
+                </a>
+                <a href="laporan.html" class="nav-link">
+                    <span class="icon">📋</span> Laporan
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-label">Fitur</div>
+                <a href="penceramah.html" class="nav-link">
+                    <span class="icon">🗣️</span> Penceramah
+                </a>
+                <a href="jadwal.html" class="nav-link">
+                    <span class="icon">📅</span> Jadwal
+                </a>
+                <a href="sholat.html" class="nav-link">
+                    <span class="icon">🕐</span> Jadwal Sholat
+                </a>
+                <a href="zakat.html" class="nav-link">
+                    <span class="icon">🧮</span> Kalkulator Zakat
+                </a>
+                <a href="qurban.html" class="nav-link">
+                    <span class="icon">🐐</span> Qurban
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-label">Lainnya</div>
+                <a href="analytics.html" class="nav-link">
+                    <span class="icon">📈</span> Analytics
+                </a>
+                <a href="settings.html" class="nav-link">
+                    <span class="icon">⚙️</span> Pengaturan
+                </a>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <div class="header-title">
+                    <h2>Dashboard</h2>
+                    <p>Ringkasan keuangan Masjid</p>
+                </div>
+            </header>
+            
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card animate-fade-in" style="animation-delay: 0.1s">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-value" id="totalIncome">Rp 0</div>
+                            <div class="stat-label">Total Pemasukan</div>
+                        </div>
+                        <div class="stat-icon income">💵</div>
+                    </div>
+                    <div class="stat-change up">↑ 12% dari bulan lalu</div>
+                </div>
+                
+                <div class="stat-card animate-fade-in" style="animation-delay: 0.2s">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-value" id="totalExpense">Rp 0</div>
+                            <div class="stat-label">Total Pengeluaran</div>
+                        </div>
+                        <div class="stat-icon expense">💸</div>
+                    </div>
+                    <div class="stat-change down">↓ 5% dari bulan lalu</div>
+                </div>
+                
+                <div class="stat-card animate-fade-in" style="animation-delay: 0.3s">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-value" id="balance">Rp 0</div>
+                            <div class="stat-label">Saldo Saat Ini</div>
+                        </div>
+                        <div class="stat-icon balance">🏦</div>
+                    </div>
+                    <div class="stat-change up">↑ 8% dari bulan lalu</div>
+                </div>
+            </div>
+            
+            <!-- Recent Transactions -->
+            <div class="card animate-fade-in" style="animation-delay: 0.4s">
+                <div class="card-header">
+                    <h3>📝 Transaksi Terbaru</h3>
+                    <a href="transaksi.html" class="btn btn-secondary">Lihat Semua</a>
+                </div>
+                <div class="card-body">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tanggal</th>
+                                    <th>Jenis</th>
+                                    <th>Kategori</th>
+                                    <th>Jumlah</th>
+                                    <th>Deskripsi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentTransactions">
+                                <tr>
+                                    <td colspan="5" style="text-align:center;color:var(--text-secondary)">Belum ada transaksi</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Actions -->
+            <div class="card animate-fade-in" style="animation-delay: 0.5s">
+                <div class="card-header">
+                    <h3>⚡ Aksi Cepat</h3>
+                </div>
+                <div class="card-body" style="display:flex;gap:1rem;flex-wrap:wrap;">
+                    <a href="transaksi.html?type=income" class="btn btn-primary">➕ Pemasukan</a>
+                    <a href="transaksi.html?type=expense" class="btn btn-danger">➖ Pengeluaran</a>
+                    <a href="laporan.html" class="btn btn-secondary">📊 Laporan</a>
+                    <a href="zakat.html" class="btn btn-secondary">🧮 Zakat</a>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="js/utils.js"></script>
+    <script src="js/data-transaksi.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Load dashboard data
+        function updateDashboard() {
+            const transactions = JSON.parse(localStorage.getItem('masjid_transactions') || '[]');
+            let income = 0, expense = 0;
+            
+            transactions.forEach(t => {
+                if (t.jenis === 'income') income += parseInt(t.jumlah);
+                else expense += parseInt(t.jumlah);
+            });
+            
+            document.getElementById('totalIncome').textContent = formatCurrency(income);
+            document.getElementById('totalExpense').textContent = formatCurrency(expense);
+            document.getElementById('balance').textContent = formatCurrency(income - expense);
+            
+            // Recent transactions
+            const recentEl = document.getElementById('recentTransactions');
+            recentEl.innerHTML = '';
+            transactions.slice(-5).reverse().forEach(t => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${t.tanggal}</td>
+                    <td><span class="badge ${t.jenis}">${t.jenis === 'income' ? 'IN' : 'OUT'}</span></td>
+                    <td>${t.kategori}</td>
+                    <td style="font-weight:600;color:${t.jenis === 'income' ? 'var(--income)' : 'var(--expense)'}">${formatCurrency(t.jumlah)}</td>
+                    <td>${t.deskripsi || '-'}</td>
+                `;
+                recentEl.appendChild(row);
+            });
+        }
+        
+        updateDashboard();
+    </script>
+    <script>
+        // Register Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then((registration) => {
+                        console.log('SW registered:', registration.scope);
+                    })
+                    .catch((error) => {
+                        console.log('SW registration failed:', error);
+                    });
+            });
+        }
+    </script>
+    
+    <!-- Bottom Navigation for Mobile -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="bottom-nav-item active">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-label">Home</span>
+        </a>
+        <a href="transaksi.html" class="bottom-nav-item">
+            <span class="nav-icon">💰</span>
+            <span class="nav-label">Transaksi</span>
+        </a>
+        <a href="donate.html" class="bottom-nav-item">
+            <span class="nav-icon">💝</span>
+            <span class="nav-label">Donasi</span>
+        </a>
+        <a href="settings.html" class="bottom-nav-item">
+            <span class="nav-icon">⚙️</span>
+            <span class="nav-label">Settings</span>
+        </a>
+    </nav>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penceramah - Masjid App</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1e3a5f">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <button class="theme-toggle" onclick="toggleDarkMode()">🌙</button>
+    
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="logo">🕌</div>
+                <div class="brand-text">
+                    <span>Masjid App</span>
+                    <h1>Management</h1>
+                </div>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-label">Menu Utama</div>
+                <a href="index.html" class="nav-link">
+                    <span class="icon">📊</span> Dashboard
+                </a>
+                <a href="transaksi.html" class="nav-link">
+                    <span class="icon">💰</span> Transaksi
+                </a>
+                <a href="laporan.html" class="nav-link">
+                    <span class="icon">📋</span> Laporan
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-label">Fitur</div>
+                <a href="penceramah.html" class="nav-link active">
+                    <span class="icon">🗣️</span> Penceramah
+                </a>
+                <a href="jadwal.html" class="nav-link">
+                    <span class="icon">📅</span> Jadwal
+                </a>
+                <a href="sholat.html" class="nav-link">
+                    <span class="icon">🕐</span> Jadwal Sholat
+                </a>
+                <a href="zakat.html" class="nav-link">
+                    <span class="icon">🧮</span> Kalkulator Zakat
+                </a>
+                <a href="qurban.html" class="nav-link">
+                    <span class="icon">🐐</span> Qurban
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-label">Lainnya</div>
+                <a href="analytics.html" class="nav-link">
+                    <span class="icon">📈</span> Analytics
+                </a>
+                <a href="settings.html" class="nav-link">
+                    <span class="icon">⚙️</span> Pengaturan
+                </a>
+            </div>
+        </aside>
+        
+        <main class="main-content">
+            <header class="header">
+                <div class="header-title">
+                    <h2>🗣️ Daftar Penceramah</h2>
+                    <p>Kelola data ustadz/ustadzah</p>
+                </div>
+            </header>
+            
+            <!-- Add Speaker -->
+            <div class="card animate-fade-in">
+                <div class="card-header">
+                    <h3>➕ Tambah Penceramah</h3>
+                </div>
+                <div class="card-body">
+                    <form id="penceramahForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;">
+                        <div class="form-group">
+                            <label>Nama Lengkap</label>
+                            <input type="text" id="nama" class="form-control" required placeholder="Ustadz...">
+                        </div>
+                        <div class="form-group">
+                            <label>No. Telepon</label>
+                            <input type="tel" id="telepon" class="form-control" placeholder="0812...">
+                        </div>
+                        <div class="form-group">
+                            <label>Keahlian/Topik</label>
+                            <input type="text" id="keahlian" class="form-control" placeholder="Tafsir, Fiqih, etc">
+                        </div>
+                        <div class="form-group">
+                            <label>Catatan</label>
+                            <input type="text" id="catatan" class="form-control" placeholder="Catatan tambahan">
+                        </div>
+                        <div style="grid-column:1/-1;">
+                            <button type="submit" class="btn btn-primary">💾 Simpan</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Speaker List -->
+            <div class="card animate-fade-in" style="animation-delay:0.2s">
+                <div class="card-header">
+                    <h3>📋 Daftar Penceramah</h3>
+                </div>
+                <div class="card-body">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Nama</th>
+                                    <th>Telepon</th>
+                                    <th>Keahlian</th>
+                                    <th>Catatan</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="penceramahList">
+                                <tr><td colspan="6" style="text-align:center;color:var(--text-secondary)">Belum ada penceramah</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="js/utils.js"></script>
+    <nav class="bottom-nav"><a href="index.html" class="bottom-nav-item"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></a><a href="transaksi.html" class="bottom-nav-item"><span class="nav-icon">💰</span><span class="nav-label">Transaksi</span></a><a href="donate.html" class="bottom-nav-item"><span class="nav-icon">💝</span><span class="nav-label">Donasi</span></a><a href="settings.html" class="bottom-nav-item"><span class="nav-icon">⚙️</span><span class="nav-label">Settings</span></a></nav>
+    <script>
+        function loadPenceramah() {
+            const speakers = JSON.parse(localStorage.getItem('masjid_penceramah') || '[]');
+            const tbody = document.getElementById('penceramahList');
+            
+            if (speakers.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-secondary)">Belum ada penceramah</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = speakers.map((p, i) => `
+                <tr>
+                    <td>${i + 1}</td>
+                    <td style="font-weight:600">${p.nama}</td>
+                    <td>${p.telepon || '-'}</td>
+                    <td>${p.keahlian || '-'}</td>
+                    <td>${p.catatan || '-'}</td>
+                    <td>
+                        <button onclick="deletePenceramah('${p.id}')" class="btn btn-danger" style="padding:0.5rem 1rem;font-size:0.875rem;">🗑️</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+        
+        function deletePenceramah(id) {
+            if (confirm('Hapus penceramah ini?')) {
+                let speakers = JSON.parse(localStorage.getItem('masjid_penceramah') || '[]');
+                speakers = speakers.filter(p => p.id !== id);
+                localStorage.setItem('masjid_penceramah', JSON.stringify(speakers));
+                loadPenceramah();
+            }
+        }
+        
+        document.getElementById('penceramahForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const speaker = {
+                id: generateUUID(),
+                nama: document.getElementById('nama').value,
+                telepon: document.getElementById('telepon').value,
+                keahlian: document.getElementById('keahlian').value,
+                catatan: document.getElementById('catatan').value
+            };
+            
+            const speakers = JSON.parse(localStorage.getItem('masjid_penceramah') || '[]');
+            speakers.push(speaker);
+            localStorage.setItem('masjid_penceramah', JSON.stringify(speakers));
+            
+            alert('✅ Penceramah berhasil disimpan!');
+            this.reset();
+            loadPenceramah();
+        });
+        
+        loadPenceramah();
+    </script>
+    <nav class="bottom-nav"><a href="index.html" class="bottom-nav-item"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></a><a href="transaksi.html" class="bottom-nav-item"><span class="nav-icon">💰</span><span class="nav-label">Transaksi</span></a><a href="donate.html" class="bottom-nav-item"><span class="nav-icon">💝</span><span class="nav-label">Donasi</span></a><a href="settings.html" class="bottom-nav-item"><span class="nav-icon">⚙️</span><span class="nav-label">Settings</span></a></nav>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then((registration) => console.log('SW registered:', registration.scope))
+                    .catch((error) => console.log('SW registration failed:', error));
+            });
+        }
+    </script>
+    <nav class="bottom-nav"><a href="index.html" class="bottom-nav-item"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></a><a href="transaksi.html" class="bottom-nav-item"><span class="nav-icon">💰</span><span class="nav-label">Transaksi</span></a><a href="donate.html" class="bottom-nav-item"><span class="nav-icon">💝</span><span class="nav-label">Donasi</span></a><a href="settings.html" class="bottom-nav-item"><span class="nav-icon">⚙️</span><span class="nav-label">Settings</span></a></nav>
+</body>
+</html>

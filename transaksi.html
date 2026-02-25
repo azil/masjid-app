@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaksi - Masjid App</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1e3a5f">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <button class="theme-toggle" onclick="toggleDarkMode()">🌙</button>
+    
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="logo">🕌</div>
+                <div class="brand-text">
+                    <span>Masjid App</span>
+                    <h1>Management</h1>
+                </div>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-label">Menu Utama</div>
+                <a href="index.html" class="nav-link">
+                    <span class="icon">📊</span> Dashboard
+                </a>
+                <a href="transaksi.html" class="nav-link active">
+                    <span class="icon">💰</span> Transaksi
+                </a>
+                <a href="laporan.html" class="nav-link">
+                    <span class="icon">📋</span> Laporan
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-label">Fitur</div>
+                <a href="penceramah.html" class="nav-link">
+                    <span class="icon">🗣️</span> Penceramah
+                </a>
+                <a href="jadwal.html" class="nav-link">
+                    <span class="icon">📅</span> Jadwal
+                </a>
+                <a href="sholat.html" class="nav-link">
+                    <span class="icon">🕐</span> Jadwal Sholat
+                </a>
+                <a href="zakat.html" class="nav-link">
+                    <span class="icon">🧮</span> Kalkulator Zakat
+                </a>
+                <a href="qurban.html" class="nav-link">
+                    <span class="icon">🐐</span> Qurban
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-label">Lainnya</div>
+                <a href="analytics.html" class="nav-link">
+                    <span class="icon">📈</span> Analytics
+                </a>
+                <a href="settings.html" class="nav-link">
+                    <span class="icon">⚙️</span> Pengaturan
+                </a>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <div class="header-title">
+                    <h2>💰 Transaksi</h2>
+                    <p>Kelola pemasukan dan pengeluaran Masjid</p>
+                </div>
+            </header>
+            
+            <!-- Add Transaction Form -->
+            <div class="card animate-fade-in">
+                <div class="card-header">
+                    <h3>➕ Tambah Transaksi</h3>
+                </div>
+                <div class="card-body">
+                    <form id="transaksiForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;">
+                        <div class="form-group">
+                            <label>Jenis Transaksi</label>
+                            <select id="jenis" class="form-control" required onchange="updateKategori()">
+                                <option value="">Pilih Jenis</option>
+                                <option value="income">📥 Pemasukan</option>
+                                <option value="expense">📤 Pengeluaran</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Kategori</label>
+                            <select id="kategori" class="form-control" required>
+                                <option value="">Pilih Kategori</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Jumlah (Rp)</label>
+                            <input type="number" id="jumlah" class="form-control" required min="1" placeholder="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Tanggal</label>
+                            <input type="date" id="tanggal" class="form-control" required>
+                        </div>
+                        <div class="form-group" style="grid-column:1/-1;">
+                            <label>Deskripsi</label>
+                            <input type="text" id="deskripsi" class="form-control" placeholder="Keterangan tambahan...">
+                        </div>
+                        <div style="grid-column:1/-1;">
+                            <button type="submit" class="btn btn-primary">💾 Simpan Transaksi</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Transaction List -->
+            <div class="card animate-fade-in" style="animation-delay:0.2s">
+                <div class="card-header">
+                    <h3>📋 Daftar Transaksi</h3>
+                    <div style="display:flex;gap:0.5rem;">
+                        <select id="filterJenis" class="form-control" style="width:auto;" onchange="loadTransaksi()">
+                            <option value="">Semua Jenis</option>
+                            <option value="income">Pemasukan</option>
+                            <option value="expense">Pengeluaran</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Tanggal</th>
+                                    <th>Jenis</th>
+                                    <th>Kategori</th>
+                                    <th>Jumlah</th>
+                                    <th>Deskripsi</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transaksiList">
+                                <tr>
+                                    <td colspan="7" style="text-align:center;color:var(--text-secondary);padding:2rem;">
+                                        📭 Belum ada transaksi
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="js/utils.js"></script>
+    <script>
+        const kategoriOptions = {
+            income: ['Infaq', 'Shadaqah', 'Zakat', 'Donasi', 'Pendapatan Lain'],
+            expense: ['Pemeliharaan Masjid', 'Listrik & Air', 'Alat Sholat', 'Honor Penceramah', ' Kegiatan Masjid', 'Bantuan Amal', 'Lainnya']
+        };
+        
+        function updateKategori() {
+            const jenis = document.getElementById('jenis').value;
+            const kategoriSelect = document.getElementById('kategori');
+            kategoriSelect.innerHTML = '<option value="">Pilih Kategori</option>';
+            
+            if (kategoriOptions[jenis]) {
+                kategoriOptions[jenis].forEach(k => {
+                    kategoriSelect.innerHTML += `<option value="${k}">${k}</option>`;
+                });
+            }
+        }
+        
+        function loadTransaksi() {
+            const transactions = JSON.parse(localStorage.getItem('masjid_transactions') || '[]');
+            const filterJenis = document.getElementById('filterJenis').value;
+            const tbody = document.getElementById('transaksiList');
+            
+            let filtered = transactions;
+            if (filterJenis) {
+                filtered = transactions.filter(t => t.jenis === filterJenis);
+            }
+            
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--text-secondary);padding:2rem;">📭 Belum ada transaksi</td></tr>`;
+                return;
+            }
+            
+            filtered.sort((a,b) => new Date(b.tanggal) - new Date(a.tanggal));
+            
+            tbody.innerHTML = filtered.map((t, i) => `
+                <tr>
+                    <td>${i + 1}</td>
+                    <td>${t.tanggal}</td>
+                    <td><span class="badge ${t.jenis}">${t.jenis === 'income' ? '📥 IN' : '📤 OUT'}</span></td>
+                    <td>${t.kategori}</td>
+                    <td style="font-weight:700;color:${t.jenis === 'income' ? 'var(--income)' : 'var(--expense)'}">${formatCurrency(t.jumlah)}</td>
+                    <td>${t.deskripsi || '-'}</td>
+                    <td>
+                        <button onclick="deleteTransaksi('${t.id}')" class="btn btn-danger" style="padding:0.5rem 1rem;font-size:0.875rem;">🗑️</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+        
+        function deleteTransaksi(id) {
+            if (confirm('Hapus transaksi ini?')) {
+                let transactions = JSON.parse(localStorage.getItem('masjid_transactions') || '[]');
+                transactions = transactions.filter(t => t.id !== id);
+                localStorage.setItem('masjid_transactions', JSON.stringify(transactions));
+                loadTransaksi();
+            }
+        }
+        
+        document.getElementById('transaksiForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const transaction = {
+                id: generateUUID(),
+                jenis: document.getElementById('jenis').value,
+                kategori: document.getElementById('kategori').value,
+                jumlah: document.getElementById('jumlah').value,
+                tanggal: document.getElementById('tanggal').value,
+                deskripsi: document.getElementById('deskripsi').value
+            };
+            
+            const transactions = JSON.parse(localStorage.getItem('masjid_transactions') || '[]');
+            transactions.push(transaction);
+            localStorage.setItem('masjid_transactions', JSON.stringify(transactions));
+            
+            alert('✅ Transaksi berhasil disimpan!');
+            this.reset();
+            loadTransaksi();
+        });
+        
+        // Set default date
+        document.getElementById('tanggal').value = new Date().toISOString().split('T')[0];
+        
+        loadTransaksi();
+    </script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then((registration) => console.log('SW registered:', registration.scope))
+                    .catch((error) => console.log('SW registration failed:', error));
+            });
+        }
+    </script>
+    <nav class="bottom-nav">
+        <a href="index.html" class="bottom-nav-item"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></a>
+        <a href="transaksi.html" class="bottom-nav-item active"><span class="nav-icon">💰</span><span class="nav-label">Transaksi</span></a>
+        <a href="donate.html" class="bottom-nav-item"><span class="nav-icon">💝</span><span class="nav-label">Donasi</span></a>
+        <a href="settings.html" class="bottom-nav-item"><span class="nav-icon">⚙️</span><span class="nav-label">Settings</span></a>
+    </nav>
+</body>
+</html>

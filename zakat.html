@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Zakat - Masjid App</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1e3a5f">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <button class="theme-toggle" onclick="toggleDarkMode()">🌙</button>
+    
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="logo">🕌</div>
+                <div class="brand-text">
+                    <span>Masjid App</span>
+                    <h1>Management</h1>
+                </div>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-label">Menu Utama</div>
+                <a href="index.html" class="nav-link">
+                    <span class="icon">📊</span> Dashboard
+                </a>
+                <a href="transaksi.html" class="nav-link">
+                    <span class="icon">💰</span> Transaksi
+                </a>
+                <a href="laporan.html" class="nav-link">
+                    <span class="icon">📋</span> Laporan
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-label">Fitur</div>
+                <a href="penceramah.html" class="nav-link">
+                    <span class="icon">🗣️</span> Penceramah
+                </a>
+                <a href="jadwal.html" class="nav-link">
+                    <span class="icon">📅</span> Jadwal
+                </a>
+                <a href="sholat.html" class="nav-link">
+                    <span class="icon">🕐</span> Jadwal Sholat
+                </a>
+                <a href="zakat.html" class="nav-link active">
+                    <span class="icon">🧮</span> Kalkulator Zakat
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-label">Lainnya</div>
+                <a href="analytics.html" class="nav-link">
+                    <span class="icon">📈</span> Analytics
+                </a>
+                <a href="settings.html" class="nav-link">
+                    <span class="icon">⚙️</span> Pengaturan
+                </a>
+            </div>
+        </aside>
+        
+        <main class="main-content">
+            <header class="header">
+                <div class="header-title">
+                    <h2>🧮 Kalkulator Zakat</h2>
+                    <p>Hitung Zakat Mal dan Zakat Fitrah</p>
+                </div>
+            </header>
+            
+            <!-- Zakat Mal -->
+            <div class="card animate-fade-in">
+                <div class="card-header">
+                    <h3>💰 Zakat Mal</h3>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label>Total Harta (Tabungan, Emas, Investasi, dll)</label>
+                        <input type="number" id="harta" class="form-control" placeholder="Masukkan total harta dalam Rp" oninput="hitungZakatMal()">
+                    </div>
+                    <div class="form-group">
+                        <label>Harga Emas per Gram (Rp)</label>
+                        <input type="number" id="hargaEmas" class="form-control" value="1100000" oninput="hitungZakatMal()">
+                    </div>
+                    <div style="background:var(--bg-main);padding:1.5rem;border-radius:var(--border-radius);margin-top:1rem;">
+                        <p style="color:var(--text-secondary)">Nisab Zakat Mal (85 gram emas):</p>
+                        <h3 id="nisabMal" style="color:var(--primary);margin:0.5rem 0;">Rp 93.500.000</h3>
+                        <hr style="border-color:var(--border);margin:1rem 0">
+                        <p style="color:var(--text-secondary)">Zakat yang wajib dibayarkan (2.5%):</p>
+                        <h2 id="zakatMalResult" style="color:var(--accent);margin:0.5rem 0">Rp 0</h2>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Zakat Fitrah -->
+            <div class="card animate-fade-in" style="animation-delay:0.2s">
+                <div class="card-header">
+                    <h3>🍚 Zakat Fitrah</h3>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label>Jumlah Anggota Keluarga</label>
+                        <input type="number" id="anggotaKeluarga" class="form-control" value="1" min="1" oninput="hitungZakatFitrah()">
+                    </div>
+                    <div class="form-group">
+                        <label>Harga Beras per Kg (Rp)</label>
+                        <input type="number" id="hargaBeras" class="form-control" value="15000" oninput="hitungZakatFitrah()">
+                    </div>
+                    <div style="background:var(--bg-main);padding:1.5rem;border-radius:var(--border-radius);margin-top:1rem;">
+                        <p style="color:var(--text-secondary)">Zakat Fitrah per orang (2.5 kg beras):</p>
+                        <h3 id="zakatPerOrang" style="color:var(--primary);margin:0.5rem 0">Rp 37.500</h3>
+                        <hr style="border-color:var(--border);margin:1rem 0">
+                        <p style="color:var(--text-secondary)">Total Zakat Fitrah:</p>
+                        <h2 id="zakatFitrahResult" style="color:var(--accent);margin:0.5rem 0">Rp 37.500</h2>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Total -->
+            <div class="card animate-fade-in" style="animation-delay:0.3s">
+                <div class="card-header">
+                    <h3>📝 Total Zakat</h3>
+                </div>
+                <div class="card-body">
+                    <div style="text-align:center;">
+                        <p style="color:var(--text-secondary)">Total Zakat yang harus dibayarkan:</p>
+                        <h1 id="totalZakat" style="color:var(--accent);font-size:2.5rem;margin:1rem 0">Rp 37.500</h1>
+                        <button onclick="simpanZakat()" class="btn btn-primary">💾 Catat ke Transaksi</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="js/utils.js"></script>
+    <script>
+        const EMAS_NISAB = 85; // 85 gram
+        const FITRAH_PER_ORANG = 2.5; // kg
+        
+        function hitungZakatMal() {
+            const harta = parseInt(document.getElementById('harta').value) || 0;
+            const hargaEmas = parseInt(document.getElementById('hargaEmas').value) || 0;
+            
+            const nisab = EMAS_NISAB * hargaEmas;
+            document.getElementById('nisabMal').textContent = formatCurrency(nisab);
+            
+            let zakat = 0;
+            if (harta >= nisab) {
+               zakat = harta * 0.025;
+            }
+            
+            document.getElementById('zakatMalResult').textContent = formatCurrency(zakat);
+            updateTotal();
+        }
+        
+        function hitungZakatFitrah() {
+            const anggota = parseInt(document.getElementById('anggotaKeluarga').value) || 1;
+            const hargaBeras = parseInt(document.getElementById('hargaBeras').value) || 0;
+            
+            const perOrang = FITRAH_PER_ORANG * hargaBeras;
+            document.getElementById('zakatPerOrang').textContent = formatCurrency(perOrang);
+            
+            const total = anggota * perOrang;
+            document.getElementById('zakatFitrahResult').textContent = formatCurrency(total);
+            updateTotal();
+        }
+        
+        function updateTotal() {
+            const mal = parseInt(document.getElementById('zakatMalResult').textContent.replace(/[^0-9]/g, '')) || 0;
+            const fitrah = parseInt(document.getElementById('zakatFitrahResult').textContent.replace(/[^0-9]/g, '')) || 0;
+            document.getElementById('totalZakat').textContent = formatCurrency(mal + fitrah);
+        }
+        
+        function simpanZakat() {
+            const mal = parseInt(document.getElementById('harta').value) || 0;
+            const malResult = mal >= (EMAS_NISAB * parseInt(document.getElementById('hargaEmas').value)) ? mal * 0.025 : 0;
+            const fitrah = parseInt(document.getElementById('anggotaKeluarga').value) * FITRAH_PER_ORANG * parseInt(document.getElementById('hargaBeras').value);
+            
+            if (malResult > 0) {
+                const transactions = JSON.parse(localStorage.getItem('masjid_transactions') || '[]');
+                transactions.push({
+                    id: generateUUID(),
+                    jenis: 'income',
+                    kategori: 'Zakat',
+                    jumlah: malResult,
+                    tanggal: new Date().toISOString().split('T')[0],
+                    deskripsi: 'Zakat Mal'
+                });
+                localStorage.setItem('masjid_transactions', JSON.stringify(transactions));
+            }
+            
+            if (fitrah > 0) {
+                const transactions = JSON.parse(localStorage.getItem('masjid_transactions') || '[]');
+                transactions.push({
+                    id: generateUUID(),
+                    jenis: 'income',
+                    kategori: 'Zakat',
+                    jumlah: fitrah,
+                    tanggal: new Date().toISOString().split('T')[0],
+                    deskripsi: 'Zakat Fitrah (' + document.getElementById('anggotaKeluarga').value + ' orang)'
+                });
+                localStorage.setItem('masjid_transactions', JSON.stringify(transactions));
+            }
+            
+            alert('✅ Zakat berhasil dicatat ke transaksi!');
+        }
+        
+        hitungZakatMal();
+        hitungZakatFitrah();
+    </script>
+    <nav class="bottom-nav">
+        <a href="index.html" class="bottom-nav-item"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></a>
+        <a href="transaksi.html" class="bottom-nav-item"><span class="nav-icon">💰</span><span class="nav-label">Transaksi</span></a>
+        <a href="donate.html" class="bottom-nav-item"><span class="nav-icon">💝</span><span class="nav-label">Donasi</span></a>
+        <a href="settings.html" class="bottom-nav-item"><span class="nav-icon">⚙️</span><span class="nav-label">Settings</span></a>
+    </nav>
+</body>
+</html>

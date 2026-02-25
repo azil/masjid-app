@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masjid App - Qurban</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <button class="theme-toggle" onclick="toggleDarkMode()">🌙</button>
+    
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="logo">🕌</div>
+                <div class="brand-text">
+                    <span>Masjid App</span>
+                    <h1>Management</h1>
+                </div>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-label">Menu Utama</div>
+                <a href="index.html" class="nav-link">
+                    <span class="icon">📊</span> Dashboard
+                </a>
+                <a href="transaksi.html" class="nav-link">
+                    <span class="icon">💰</span> Transaksi
+                </a>
+                <a href="laporan.html" class="nav-link">
+                    <span class="icon">📋</span> Laporan
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-label">Fitur</div>
+                <a href="penceramah.html" class="nav-link">
+                    <span class="icon">🗣️</span> Penceramah
+                </a>
+                <a href="jadwal.html" class="nav-link">
+                    <span class="icon">📅</span> Jadwal
+                </a>
+                <a href="sholat.html" class="nav-link">
+                    <span class="icon">🕐</span> Jadwal Sholat
+                </a>
+                <a href="zakat.html" class="nav-link">
+                    <span class="icon">🧮</span> Kalkulator Zakat
+                </a>
+                <a href="qurban.html" class="nav-link active">
+                    <span class="icon">🐐</span> Qurban
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-label">Lainnya</div>
+                <a href="analytics.html" class="nav-link">
+                    <span class="icon">📈</span> Analytics
+                </a>
+                <a href="settings.html" class="nav-link">
+                    <span class="icon">⚙️</span> Pengaturan
+                </a>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <div class="header-title">
+                    <h2>🐐 Manajemen Qurban</h2>
+                    <p>Kelola data peserta qurban</p>
+                </div>
+            </header>
+            
+            <!-- Stats Summary -->
+            <div class="stats-grid">
+                <div class="stat-card animate-fade-in" style="animation-delay: 0.1s">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-value" id="totalKambing">0</div>
+                            <div class="stat-label">Total Kambing</div>
+                        </div>
+                        <div class="stat-icon" style="background:#fef3c7;color:#d97706">🐐</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card animate-fade-in" style="animation-delay: 0.2s">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-value" id="totalSapi">0</div>
+                            <div class="stat-label">Total Sapi</div>
+                        </div>
+                        <div class="stat-icon" style="background:#fed7aa;color:#ea580c">🐄</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card animate-fade-in" style="animation-delay: 0.3s">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-value" id="totalPaket">0</div>
+                            <div class="stat-label">Total Paket</div>
+                        </div>
+                        <div class="stat-icon" style="background:#d1fae5;color:#059669">📦</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card animate-fade-in" style="animation-delay: 0.4s">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-value" id="totalCollected">Rp 0</div>
+                            <div class="stat-label">Total Terkumpul</div>
+                        </div>
+                        <div class="stat-icon income">💵</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Add Form -->
+            <div class="card animate-fade-in" style="animation-delay: 0.5s">
+                <div class="card-header">
+                    <h3>➕ Tambah Peserta Qurban</h3>
+                </div>
+                <div class="card-body">
+                    <form id="qurbanForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;align-items:end;">
+                        <div class="form-group" style="margin-bottom:0">
+                            <label for="nama">Nama Orang Qurban</label>
+                            <input type="text" id="nama" class="form-control" placeholder="Contoh: Ahmad Wijaya" required>
+                        </div>
+                        <div class="form-group" style="margin-bottom:0">
+                            <label for="jenis">Jenis Hewan</label>
+                            <select id="jenis" class="form-control" required onchange="toggleJumlahOrang()">
+                                <option value="">Pilih Jenis</option>
+                                <option value="kambing">🐐 Kambing</option>
+                                <option value="sapi">🐄 Sapi</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="jumlahOrangGroup" style="margin-bottom:0;display:none">
+                            <label for="jumlahOrang">Jumlah Orang (1-7)</label>
+                            <select id="jumlahOrang" class="form-control">
+                                <option value="1">1 Orang</option>
+                                <option value="2">2 Orang</option>
+                                <option value="3">3 Orang</option>
+                                <option value="4">4 Orang</option>
+                                <option value="5">5 Orang</option>
+                                <option value="6">6 Orang</option>
+                                <option value="7">7 Orang</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin-bottom:0">
+                            <label for="telepon">No. Telepon</label>
+                            <input type="tel" id="telepon" class="form-control" placeholder="Contoh: 081234567890">
+                        </div>
+                        <div class="form-group" style="margin-bottom:0">
+                            <label for="status">Status Pembayaran</label>
+                            <select id="status" class="form-control" required>
+                                <option value="belum">⏳ Belum Lunas</option>
+                                <option value="lunas">✅ Lunas</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin-bottom:0">
+                            <button type="submit" class="btn btn-primary">💾 Simpan</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Participants List -->
+            <div class="card animate-fade-in" style="animation-delay: 0.6s">
+                <div class="card-header">
+                    <h3>📋 Daftar Peserta Qurban</h3>
+                    <button class="btn btn-secondary" onclick="exportData()">📤 Export</button>
+                </div>
+                <div class="card-body">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nama</th>
+                                    <th>Jenis Hewan</th>
+                                    <th>Jumlah Orang</th>
+                                    <th>Telepon</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="qurbanTable">
+                                <tr>
+                                    <td colspan="6" style="text-align:center;color:var(--text-secondary)">Belum ada peserta qurban</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="js/utils.js"></script>
+    <nav class="bottom-nav"><a href="index.html" class="bottom-nav-item"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></a><a href="transaksi.html" class="bottom-nav-item"><span class="nav-icon">💰</span><span class="nav-label">Transaksi</span></a><a href="donate.html" class="bottom-nav-item"><span class="nav-icon">💝</span><span class="nav-label">Donasi</span></a><a href="settings.html" class="bottom-nav-item"><span class="nav-icon">⚙️</span><span class="nav-label">Settings</span></a></nav>
+    <script>
+        // Pricing (can be configured in settings)
+        const HARGA_KAMBING = 2500000;
+        const HARGA_SAPI = 15000000;
+        
+        // Initialize
+        let qurbanData = JSON.parse(localStorage.getItem('masjid_qurban') || '[]');
+        
+        function toggleJumlahOrang() {
+            const jenis = document.getElementById('jenis').value;
+            const jumlahGroup = document.getElementById('jumlahOrangGroup');
+            jumlahGroup.style.display = jenis === 'sapi' ? 'block' : 'none';
+        }
+        
+        function renderTable() {
+            const tbody = document.getElementById('qurbanTable');
+            if (qurbanData.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-secondary)">Belum ada peserta qurban</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = qurbanData.map((item, index) => `
+                <tr>
+                    <td style="font-weight:600">${item.nama}</td>
+                    <td>${item.jenis === 'kamping' ? '🐐 Kambas' : (item.jenis === 'kimbing' ? '🐐 Kimbing' : (item.jenis === 'sapi' ? '🐄 Sapi' : '🐐 Kambing'))}</td>
+                    <td>${item.jumlahOrang ? item.jumlahOrang + ' Orang' : '-'}</td>
+                    <td>${item.telepon || '-'}</td>
+                    <td>
+                        <span class="badge" style="background:${item.status === 'lunas' ? '#dcfce7' : '#fef3c7'};color:${item.status === 'lunas' ? '#166534' : '#92400e'}">
+                            ${item.status === 'lunas' ? '✅ Lunas' : '⏳ Belum'}
+                        </span>
+                    </td>
+                    <td>
+                        <button class="btn btn-secondary" style="padding:0.5rem 0.75rem;font-size:0.875rem" onclick="editQurban(${index})">✏️ Edit</button>
+                        <button class="btn btn-danger" style="padding:0.5rem 0.75rem;font-size:0.875rem" onclick="deleteQurban(${index})">🗑️</button>
+                    </td>
+                </tr>
+            `).join('');
+            
+            updateStats();
+        }
+        
+        function updateStats() {
+            const totalKamping = qurbanData.filter(q => q.jenis === 'kamping').length;
+            const totalSapi = qurbanData.filter(q => q.jenis === 'sapi').length;
+            
+            document.getElementById('totalKamping').textContent = totalKamping;
+            document.getElementById('totalSapi').textContent = totalSapi;
+            document.getElementById('totalPaket').textContent = totalKamping + totalSapi;
+            
+            let collected = 0;
+            qurbanData.forEach(q => {
+                if (q.status === 'lunas') {
+                    if (q.jenis === 'kamping') collected += HARGA_KAMBING;
+                    else if (q.jenis === 'sapi') collected += HARGA_SAPI;
+                }
+            });
+            
+            document.getElementById('totalCollected').textContent = formatCurrency(collected);
+        }
+        
+        document.getElementById('qurbanForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const data = {
+                nama: document.getElementById('nama').value,
+                jenis: document.getElementById('jenis').value,
+                jumlahOrang: document.getElementById('jenis').value === 'sapi' ? parseInt(document.getElementById('jumlahOrang').value) : null,
+                telepon: document.getElementById('telepon').value,
+                status: document.getElementById('status').value,
+                createdAt: new Date().toISOString()
+            };
+            
+            qurbanData.push(data);
+            localStorage.setItem('masjid_qurban', JSON.stringify(qurbanData));
+            
+            this.reset();
+            document.getElementById('jumlahOrangGroup').style.display = 'none';
+            renderTable();
+        });
+        
+        function deleteQurban(index) {
+            if (confirm('Yakin ingin menghapus peserta ini?')) {
+                qurbanData.splice(index, 1);
+                localStorage.setItem('masjid_qurban', JSON.stringify(qurbanData));
+                renderTable();
+            }
+        }
+        
+        function editQurban(index) {
+            const item = qurbanData[index];
+            document.getElementById('nama').value = item.nama;
+            document.getElementById('jenis').value = item.jenis;
+            document.getElementById('telepon').value = item.telepon || '';
+            document.getElementById('status').value = item.status;
+            
+            if (item.jenis === 'sapi') {
+                document.getElementById('jumlahOrangGroup').style.display = 'block';
+                document.getElementById('jumlahOrang').value = item.jumlahOrang || 1;
+            }
+            
+            // Remove old and scroll to form
+            qurbanData.splice(index, 1);
+            localStorage.setItem('masjid_qurban', JSON.stringify(qurbanData));
+            renderTable();
+            
+            document.getElementById('qurbanForm').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function exportData() {
+            let csv = 'Nama,Jenis Hewan,Jumlah Orang,Telepon,Status\n';
+            qurbanData.forEach(q => {
+                csv += `"${q.nama}","${q.jenis}","${q.jumlahOrang || '-'}","${q.telepon || '-'}","${q.status}"\n`;
+            });
+            
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'data_qurban_' + new Date().toISOString().split('T')[0] + '.csv';
+            a.click();
+        }
+        
+        // Initial render
+        renderTable();
+    </script>
+    <nav class="bottom-nav"><a href="index.html" class="bottom-nav-item"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></a><a href="transaksi.html" class="bottom-nav-item"><span class="nav-icon">💰</span><span class="nav-label">Transaksi</span></a><a href="donate.html" class="bottom-nav-item"><span class="nav-icon">💝</span><span class="nav-label">Donasi</span></a><a href="settings.html" class="bottom-nav-item"><span class="nav-icon">⚙️</span><span class="nav-label">Settings</span></a></nav>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan - Masjid App</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1e3a5f">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <button class="theme-toggle" onclick="toggleDarkMode()">🌙</button>
+    
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="logo">🕌</div>
+                <div class="brand-text">
+                    <span>Masjid App</span>
+                    <h1>Management</h1>
+                </div>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-label">Menu Utama</div>
+                <a href="index.html" class="nav-link">
+                    <span class="icon">📊</span> Dashboard
+                </a>
+                <a href="transaksi.html" class="nav-link">
+                    <span class="icon">💰</span> Transaksi
+                </a>
+                <a href="laporan.html" class="nav-link active">
+                    <span class="icon">📋</span> Laporan
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-label">Fitur</div>
+                <a href="penceramah.html" class="nav-link">
+                    <span class="icon">🗣️</span> Penceramah
+                </a>
+                <a href="jadwal.html" class="nav-link">
+                    <span class="icon">📅</span> Jadwal
+                </a>
+                <a href="sholat.html" class="nav-link">
+                    <span class="icon">🕐</span> Jadwal Sholat
+                </a>
+                <a href="zakat.html" class="nav-link">
+                    <span class="icon">🧮</span> Kalkulator Zakat
+                </a>
+                <a href="qurban.html" class="nav-link">
+                    <span class="icon">🐐</span> Qurban
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-label">Lainnya</div>
+                <a href="analytics.html" class="nav-link">
+                    <span class="icon">📈</span> Analytics
+                </a>
+                <a href="settings.html" class="nav-link">
+                    <span class="icon">⚙️</span> Pengaturan
+                </a>
+            </div>
+        </aside>
+        
+        <main class="main-content">
+            <header class="header">
+                <div class="header-title">
+                    <h2>📋 Laporan Keuangan</h2>
+                    <p>Ringkasan keuangan Masjid per periode</p>
+                </div>
+            </header>
+            
+            <!-- Period Selector -->
+            <div class="card animate-fade-in">
+                <div class="card-header">
+                    <h3>📅 Pilih Periode</h3>
+                </div>
+                <div class="card-body">
+                    <div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:center;">
+                        <div class="form-group" style="margin:0;min-width:150px;">
+                            <label>Bulan</label>
+                            <select id="bulan" class="form-control" onchange="generateLaporan()">
+                                <option value="0">Januari</option>
+                                <option value="1">Februari</option>
+                                <option value="2">Maret</option>
+                                <option value="3">April</option>
+                                <option value="4">Mei</option>
+                                <option value="5">Juni</option>
+                                <option value="6">Juli</option>
+                                <option value="7">Agustus</option>
+                                <option value="8">September</option>
+                                <option value="9">Oktober</option>
+                                <option value="10">November</option>
+                                <option value="11">Desember</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin:0;min-width:120px;">
+                            <label>Tahun</label>
+                            <select id="tahun" class="form-control" onchange="generateLaporan()">
+                                <option value="2024">2024</option>
+                                <option value="2025" selected>2025</option>
+                                <option value="2026">2026</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" onclick="generateLaporan()">🔄 Generate Laporan</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Summary Cards -->
+            <div class="stats-grid">
+                <div class="stat-card animate-fade-in" style="animation-delay:0.1s">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-value" id="totalPemasukan" style="color:var(--income)">Rp 0</div>
+                            <div class="stat-label">Total Pemasukan</div>
+                        </div>
+                        <div class="stat-icon income">📥</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card animate-fade-in" style="animation-delay:0.2s">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-value" id="totalPengeluaran" style="color:var(--expense)">Rp 0</div>
+                            <div class="stat-label">Total Pengeluaran</div>
+                        </div>
+                        <div class="stat-icon expense">📤</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card animate-fade-in" style="animation-delay:0.3s">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-value" id="saldoBersih" style="color:var(--info)">Rp 0</div>
+                            <div class="stat-label">Saldo Bersih</div>
+                        </div>
+                        <div class="stat-icon balance">💎</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Transaction Details -->
+            <div class="card animate-fade-in" style="animation-delay:0.4s">
+                <div class="card-header">
+                    <h3>📝 Detail Transaksi</h3>
+                </div>
+                <div class="card-body">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Tanggal</th>
+                                    <th>Jenis</th>
+                                    <th>Kategori</th>
+                                    <th>Jumlah</th>
+                                    <th>Deskripsi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="laporanList">
+                                <tr><td colspan="6" style="text-align:center;color:var(--text-secondary)">Pilih periode dan klik Generate</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="js/utils.js"></script>
+    <nav class="bottom-nav"><a href="index.html" class="bottom-nav-item"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></a><a href="transaksi.html" class="bottom-nav-item"><span class="nav-icon">💰</span><span class="nav-label">Transaksi</span></a><a href="donate.html" class="bottom-nav-item"><span class="nav-icon">💝</span><span class="nav-label">Donasi</span></a><a href="settings.html" class="bottom-nav-item"><span class="nav-icon">⚙️</span><span class="nav-label">Settings</span></a></nav>
+    <script>
+        document.getElementById('bulan').value = new Date().getMonth();
+        document.getElementById('tahun').value = new Date().getFullYear();
+        
+        function generateLaporan() {
+            const bulan = parseInt(document.getElementById('bulan').value);
+            const tahun = parseInt(document.getElementById('tahun').value);
+            
+            const transactions = JSON.parse(localStorage.getItem('masjid_transactions') || '[]');
+            
+            const filtered = transactions.filter(t => {
+                const date = new Date(t.tanggal);
+                return date.getMonth() === bulan && date.getFullYear() === tahun;
+            });
+            
+            let income = 0, expense = 0;
+            filtered.forEach(t => {
+                if (t.jenis === 'income') income += parseInt(t.jumlah);
+                else expense += parseInt(t.jumlah);
+            });
+            
+            document.getElementById('totalPemasukan').textContent = formatCurrency(income);
+            document.getElementById('totalPengeluaran').textContent = formatCurrency(expense);
+            document.getElementById('saldoBersih').textContent = formatCurrency(income - expense);
+            
+            const tbody = document.getElementById('laporanList');
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-secondary)">Tidak ada transaksi pada periode ini</td></tr>';
+                return;
+            }
+            
+            filtered.sort((a,b) => new Date(a.tanggal) - new Date(b.tanggal));
+            
+            tbody.innerHTML = filtered.map((t, i) => `
+                <tr>
+                    <td>${i + 1}</td>
+                    <td>${t.tanggal}</td>
+                    <td><span class="badge ${t.jenis}">${t.jenis === 'income' ? 'IN' : 'OUT'}</span></td>
+                    <td>${t.kategori}</td>
+                    <td style="font-weight:600;color:${t.jenis === 'income' ? 'var(--income)' : 'var(--expense)'}">${formatCurrency(t.jumlah)}</td>
+                    <td>${t.deskripsi || '-'}</td>
+                </tr>
+            `).join('');
+        }
+        
+        generateLaporan();
+    </script>
+    <nav class="bottom-nav"><a href="index.html" class="bottom-nav-item"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></a><a href="transaksi.html" class="bottom-nav-item"><span class="nav-icon">💰</span><span class="nav-label">Transaksi</span></a><a href="donate.html" class="bottom-nav-item"><span class="nav-icon">💝</span><span class="nav-label">Donasi</span></a><a href="settings.html" class="bottom-nav-item"><span class="nav-icon">⚙️</span><span class="nav-label">Settings</span></a></nav>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then((registration) => console.log('SW registered:', registration.scope))
+                    .catch((error) => console.log('SW registration failed:', error));
+            });
+        }
+    </script>
+    <nav class="bottom-nav"><a href="index.html" class="bottom-nav-item"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></a><a href="transaksi.html" class="bottom-nav-item"><span class="nav-icon">💰</span><span class="nav-label">Transaksi</span></a><a href="donate.html" class="bottom-nav-item"><span class="nav-icon">💝</span><span class="nav-label">Donasi</span></a><a href="settings.html" class="bottom-nav-item"><span class="nav-icon">⚙️</span><span class="nav-label">Settings</span></a></nav>
+</body>
+</html>

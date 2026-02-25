@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal Ceramah - Masjid App</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1e3a5f">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <button class="theme-toggle" onclick="toggleDarkMode()">🌙</button>
+    
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="logo">🕌</div>
+                <div class="brand-text">
+                    <span>Masjid App</span>
+                    <h1>Management</h1>
+                </div>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-label">Menu Utama</div>
+                <a href="index.html" class="nav-link">
+                    <span class="icon">📊</span> Dashboard
+                </a>
+                <a href="transaksi.html" class="nav-link">
+                    <span class="icon">💰</span> Transaksi
+                </a>
+                <a href="laporan.html" class="nav-link">
+                    <span class="icon">📋</span> Laporan
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-label">Fitur</div>
+                <a href="penceramah.html" class="nav-link">
+                    <span class="icon">🗣️</span> Penceramah
+                </a>
+                <a href="jadwal.html" class="nav-link active">
+                    <span class="icon">📅</span> Jadwal
+                </a>
+                <a href="sholat.html" class="nav-link">
+                    <span class="icon">🕐</span> Jadwal Sholat
+                </a>
+                <a href="zakat.html" class="nav-link">
+                    <span class="icon">🧮</span> Kalkulator Zakat
+                </a>
+                <a href="qurban.html" class="nav-link">
+                    <span class="icon">🐐</span> Qurban
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-label">Lainnya</div>
+                <a href="analytics.html" class="nav-link">
+                    <span class="icon">📈</span> Analytics
+                </a>
+                <a href="settings.html" class="nav-link">
+                    <span class="icon">⚙️</span> Pengaturan
+                </a>
+            </div>
+        </aside>
+        
+        <main class="main-content">
+            <header class="header">
+                <div class="header-title">
+                    <h2>📅 Jadwal Ceramah</h2>
+                    <p>Kelola jadwal kajian dan ceramah</p>
+                </div>
+            </header>
+            
+            <!-- Add Schedule -->
+            <div class="card animate-fade-in">
+                <div class="card-header">
+                    <h3>➕ Tambah Jadwal</h3>
+                </div>
+                <div class="card-body">
+                    <form id="jadwalForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;">
+                        <div class="form-group">
+                            <label>Penceramah</label>
+                            <select id="penceramahSelect" class="form-control" required>
+="">Pilih Pen                                <option valueceramah</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Topik</label>
+                            <input type="text" id="topik" class="form-control" required placeholder="Tema kajian...">
+                        </div>
+                        <div class="form-group">
+                            <label>Jenis</label>
+                            <select id="jenisCeramah" class="form-control" required>
+                                <option value="Khotbah Jum'at">Khotbah Jum'at</option>
+                                <option value="Tausiah">Tausiah</option>
+                                <option value="Pengajian">Pengajian</option>
+                                <option value="Majelis Ta'lim">Majelis Ta'lim</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Tanggal</label>
+                            <input type="date" id="tanggal" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Waktu</label>
+                            <input type="time" id="waktu" class="form-control" required>
+                        </div>
+                        <div style="grid-column:1/-1;">
+                            <button type="submit" class="btn btn-primary">💾 Simpan Jadwal</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Schedule List -->
+            <div class="card animate-fade-in" style="animation-delay:0.2s">
+                <div class="card-header">
+                    <h3>📋 Jadwal Mendatang</h3>
+                </div>
+                <div class="card-body">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Tanggal</th>
+                                    <th>Waktu</th>
+                                    <th>Jenis</th>
+                                    <th>Penceramah</th>
+                                    <th>Topik</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="jadwalList">
+                                <tr><td colspan="7" style="text-align:center;color:var(--text-secondary)">Belum ada jadwal</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="js/utils.js"></script>
+    <nav class="bottom-nav"><a href="index.html" class="bottom-nav-item"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></a><a href="transaksi.html" class="bottom-nav-item"><span class="nav-icon">💰</span><span class="nav-label">Transaksi</span></a><a href="donate.html" class="bottom-nav-item"><span class="nav-icon">💝</span><span class="nav-label">Donasi</span></a><a href="settings.html" class="bottom-nav-item"><span class="nav-icon">⚙️</span><span class="nav-label">Settings</span></a></nav>
+    <script>
+        function loadPenceramahOptions() {
+            const speakers = JSON.parse(localStorage.getItem('masjid_penceramah') || '[]');
+            const select = document.getElementById('penceramahSelect');
+            select.innerHTML = '<option value="">Pilih Penceramah</option>';
+            
+            speakers.forEach(p => {
+                select.innerHTML += `<option value="${p.nama}">${p.nama}</option>`;
+            });
+            
+            if (speakers.length === 0) {
+                select.innerHTML = '<option value="">Belum ada penceramah</option>';
+            }
+        }
+        
+        function loadJadwal() {
+            const schedules = JSON.parse(localStorage.getItem('masjid_jadwal') || '[]');
+            const tbody = document.getElementById('jadwalList');
+            
+            const today = new Date().toISOString().split('T')[0];
+            const upcoming = schedules.filter(j => j.tanggal >= today).sort((a,b) => new Date(a.tanggal) - new Date(b.tanggal));
+            
+            if (upcoming.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--text-secondary)">Belum ada jadwal</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = upcoming.map((j, i) => `
+                <tr>
+                    <td>${i + 1}</td>
+                    <td>${j.tanggal}</td>
+                    <td>${j.waktu}</td>
+                    <td>${j.jenis}</td>
+                    <td style="font-weight:600">${j.penceramah}</td>
+                    <td>${j.topik}</td>
+                    <td>
+                        <button onclick="deleteJadwal('${j.id}')" class="btn btn-danger" style="padding:0.5rem 1rem;font-size:0.875rem;">🗑️</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+        
+        function deleteJadwal(id) {
+            if (confirm('Hapus jadwal ini?')) {
+                let schedules = JSON.parse(localStorage.getItem('masjid_jadwal') || '[]');
+                schedules = schedules.filter(j => j.id !== id);
+                localStorage.setItem('masjid_jadwal', JSON.stringify(schedules));
+                loadJadwal();
+            }
+        }
+        
+        document.getElementById('jadwalForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const schedule = {
+                id: generateUUID(),
+                penceramah: document.getElementById('penceramahSelect').value,
+                topik: document.getElementById('topik').value,
+                jenis: document.getElementById('jenisCeramah').value,
+                tanggal: document.getElementById('tanggal').value,
+                waktu: document.getElementById('waktu').value
+            };
+            
+            const schedules = JSON.parse(localStorage.getItem('masjid_jadwal') || '[]');
+            schedules.push(schedule);
+            localStorage.setItem('masjid_jadwal', JSON.stringify(schedules));
+            
+            alert('✅ Jadwal berhasil disimpan!');
+            this.reset();
+            loadJadwal();
+        });
+        
+        document.getElementById('tanggal').value = new Date().toISOString().split('T')[0];
+        document.getElementById('waktu').value = "19:00";
+        
+        loadPenceramahOptions();
+        loadJadwal();
+    </script>
+    <nav class="bottom-nav"><a href="index.html" class="bottom-nav-item"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></a><a href="transaksi.html" class="bottom-nav-item"><span class="nav-icon">💰</span><span class="nav-label">Transaksi</span></a><a href="donate.html" class="bottom-nav-item"><span class="nav-icon">💝</span><span class="nav-label">Donasi</span></a><a href="settings.html" class="bottom-nav-item"><span class="nav-icon">⚙️</span><span class="nav-label">Settings</span></a></nav>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then((registration) => console.log('SW registered:', registration.scope))
+                    .catch((error) => console.log('SW registration failed:', error));
+            });
+        }
+    </script>
+    <nav class="bottom-nav"><a href="index.html" class="bottom-nav-item"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></a><a href="transaksi.html" class="bottom-nav-item"><span class="nav-icon">💰</span><span class="nav-label">Transaksi</span></a><a href="donate.html" class="bottom-nav-item"><span class="nav-icon">💝</span><span class="nav-label">Donasi</span></a><a href="settings.html" class="bottom-nav-item"><span class="nav-icon">⚙️</span><span class="nav-label">Settings</span></a></nav>
+</body>
+</html>

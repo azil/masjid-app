@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengaturan - Masjid App</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1e3a5f">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <button class="theme-toggle" onclick="toggleDarkMode()">🌙</button>
+    
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="logo">🕌</div>
+                <div class="brand-text">
+                    <span>Masjid App</span>
+                    <h1>Management</h1>
+                </div>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-label">Menu Utama</div>
+                <a href="index.html" class="nav-link">
+                    <span class="icon">📊</span> Dashboard
+                </a>
+                <a href="transaksi.html" class="nav-link">
+                    <span class="icon">💰</span> Transaksi
+                </a>
+                <a href="laporan.html" class="nav-link">
+                    <span class="icon">📋</span> Laporan
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-label">Fitur</div>
+                <a href="penceramah.html" class="nav-link">
+                    <span class="icon">🗣️</span> Penceramah
+                </a>
+                <a href="jadwal.html" class="nav-link">
+                    <span class="icon">📅</span> Jadwal
+                </a>
+                <a href="sholat.html" class="nav-link">
+                    <span class="icon">🕐</span> Jadwal Sholat
+                </a>
+                <a href="zakat.html" class="nav-link">
+                    <span class="icon">🧮</span> Kalkulator Zakat
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-label">Lainnya</div>
+                <a href="analytics.html" class="nav-link">
+                    <span class="icon">📈</span> Analytics
+                </a>
+                <a href="settings.html" class="nav-link active">
+                    <span class="icon">⚙️</span> Pengaturan
+                </a>
+            </div>
+        </aside>
+        
+        <main class="main-content">
+            <header class="header">
+                <div class="header-title">
+                    <h2>⚙️ Pengaturan</h2>
+                    <p>Pengaturan aplikasi dan data</p>
+                </div>
+            </header>
+            
+            <!-- Data Management -->
+            <div class="card animate-fade-in">
+                <div class="card-header">
+                    <h3>💾 Kelola Data</h3>
+                </div>
+                <div class="card-body">
+                    <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+                        <button onclick="exportData()" class="btn btn-primary">📤 Export Data</button>
+                        <label class="btn btn-secondary" style="cursor:pointer">
+                            📥 Import Data
+                            <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(this)">
+                        </label>
+                        <button onclick="clearData()" class="btn btn-danger">🗑️ Hapus Semua Data</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Statistics -->
+            <div class="stats-grid">
+                <div class="stat-card animate-fade-in" style="animation-delay:0.1s">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-value" id="totalTransaksi">0</div>
+                            <div class="stat-label">Total Transaksi</div>
+                        </div>
+                        <div class="stat-icon income">💰</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card animate-fade-in" style="animation-delay:0.2s">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-value" id="totalPenceramah">0</div>
+                            <div class="stat-label">Penceramah</div>
+                        </div>
+                        <div class="stat-icon balance">🗣️</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card animate-fade-in" style="animation-delay:0.3s">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-value" id="totalJadwal">0</div>
+                            <div class="stat-label">Jadwal Ceramah</div>
+                        </div>
+                        <div class="stat-icon expense">📅</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- About -->
+            <div class="card animate-fade-in" style="animation-delay:0.4s">
+                <div class="card-header">
+                    <h3>ℹ️ Tentang</h3>
+                </div>
+                <div class="card-body">
+                    <p><strong>Masjid App v1.0</strong></p>
+                    <p style="color:var(--text-secondary)">Aplikasi manajemen keuangan dan kegiatan Masjid</p>
+                    <p style="color:var(--text-secondary);margin-top:0.5rem">Built with ❤️ untuk Umar Masjid</p>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="js/utils.js"></script>
+    <script>
+        function loadStats() {
+            const transactions = JSON.parse(localStorage.getItem('masjid_transactions') || '[]');
+            const speakers = JSON.parse(localStorage.getItem('masjid_penceramah') || '[]');
+            const schedules = JSON.parse(localStorage.getItem('masjid_jadwal') || '[]');
+            
+            document.getElementById('totalTransaksi').textContent = transactions.length;
+            document.getElementById('totalPenceramah').textContent = speakers.length;
+            document.getElementById('totalJadwal').textContent = schedules.length;
+        }
+        
+        function exportData() {
+            const data = {
+                transactions: JSON.parse(localStorage.getItem('masjid_transactions') || '[]'),
+                speakers: JSON.parse(localStorage.getItem('masjid_penceramah') || '[]'),
+                schedules: JSON.parse(localStorage.getItem('masjid_jadwal') || '[]'),
+                exportDate: new Date().toISOString()
+            };
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'masjid-app-backup-' + new Date().toISOString().split('T')[0] + '.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            
+            alert('✅ Data berhasil di-export!');
+        }
+        
+        function importData(input) {
+            const file = input.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    
+                    if (data.transactions) {
+                        localStorage.setItem('masjid_transactions', JSON.stringify(data.transactions));
+                    }
+                    if (data.speakers) {
+                        localStorage.setItem('masjid_penceramah', JSON.stringify(data.speakers));
+                    }
+                    if (data.schedules) {
+                        localStorage.setItem('masjid_jadwal', JSON.stringify(data.schedules));
+                    }
+                    
+                    alert('✅ Data berhasil di-import!');
+                    loadStats();
+                } catch (err) {
+                    alert('❌ Error: File tidak valid!');
+                }
+            };
+            reader.readAsText(file);
+        }
+        
+        function clearData() {
+            if (confirm('⚠️ Yakin hapus SEMUA data? Tindakan ini tidak dapat dibatalkan!')) {
+                if (confirm('Apakah Anda benar-benar yakin? Semua data akan hilang!')) {
+                    localStorage.removeItem('masjid_transactions');
+                    localStorage.removeItem('masjid_penceramah');
+                    localStorage.removeItem('masjid_jadwal');
+                    alert('✅ Semua data telah dihapus!');
+                    loadStats();
+                }
+            }
+        }
+        
+        loadStats();
+    </script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then((registration) => console.log('SW registered:', registration.scope))
+                    .catch((error) => console.log('SW registration failed:', error));
+            });
+        }
+    </script>
+    <nav class="bottom-nav">
+        <a href="index.html" class="bottom-nav-item"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></a>
+        <a href="transaksi.html" class="bottom-nav-item"><span class="nav-icon">💰</span><span class="nav-label">Transaksi</span></a>
+        <a href="donate.html" class="bottom-nav-item"><span class="nav-icon">💝</span><span class="nav-label">Donasi</span></a>
+        <a href="settings.html" class="bottom-nav-item active"><span class="nav-icon">⚙️</span><span class="nav-label">Settings</span></a>
+    </nav>
+</body>
+</html>
